@@ -1,18 +1,12 @@
 <?php
 declare(strict_types=1);
 
-/** Opciones públicas de clases regulares activas en la sede. */
-function registro_planes_regulares(PDO $pdo,string $sedeId,?string $planId=null):array
+function registro_opciones_plan_regular():array
 {
-    $sql='SELECT id,sesiones_semana FROM planes WHERE sede_id=:s AND activo=1 AND sesiones_semana IN (3,5)';
-    $params=[':s'=>$sedeId];
-    if($planId!==null){
-        $sql.=' AND id=:plan LIMIT 1 FOR UPDATE';
-        $params[':plan']=$planId;
-    }else{
-        $sql.=' ORDER BY sesiones_semana,id';
-    }
-    $st=$pdo->prepare($sql);
-    $st->execute($params);
-    return $st->fetchAll();
+    return ['3','5'];
+}
+
+function registro_plan_regular_preferido(mixed $valor):?int
+{
+    return is_string($valor)&&in_array($valor,registro_opciones_plan_regular(),true)?(int)$valor:null;
 }
