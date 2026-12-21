@@ -65,7 +65,7 @@ function hache_construir_alerta_nueva_inscripcion(array $alumno,string $tipoIngr
         'Sede: ' . ($sede !== '' ? $sede : '—'),
         'WhatsApp: ' . ($whatsapp !== '' ? $whatsapp : '—'),
         'Correo: ' . ($correo !== '' ? $correo : '—'),
-        'Fecha de inicio: ' . ($fechaInicio !== '' ? $fechaInicio : '—'),
+        (!$esIntensivo&&!empty($detalle['fecha_inicio_preferida'])?'Fecha de inicio preferida (por confirmar): ':'Fecha de inicio: ') . ($fechaInicio !== '' ? $fechaInicio : '—'),
     ];
     if ($plan !== '') $lines[] = 'Plan: ' . $plan;
     if ($horario !== '') $lines[] = 'Horario: ' . $horario;
