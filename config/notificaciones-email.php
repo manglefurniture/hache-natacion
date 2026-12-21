@@ -69,6 +69,8 @@ function hache_construir_alerta_nueva_inscripcion(array $alumno,string $tipoIngr
     ];
     if ($plan !== '') $lines[] = 'Plan: ' . $plan;
     if ($horario !== '') $lines[] = 'Horario: ' . $horario;
+    $planClasesSemana = (int)($detalle['plan_clases_semana'] ?? 0);
+    if (!$esIntensivo && in_array($planClasesSemana,[3,5],true)) $lines[] = 'Plan elegido: ' . $planClasesSemana . ' clases por semana';
     if ($cursoInicio !== '') $lines[] = 'Inicio del intensivo: ' . $cursoInicio;
     $lines[] = '';
     $lines[] = 'Estado administrativo: ' . (string)($alumno['estado_administrativo'] ?? 'PENDIENTE');
