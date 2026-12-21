@@ -18,8 +18,11 @@ assert.match(helper, /intensivo_lunes_semana_actual/);
 assert.match(helper, /modify\('\+1 day'\)/);
 assert.match(helper, /solo admite incorporación lunes o martes/);
 assert.match(helper, /intensivo_inscripcion_abierta/);
-assert.match(registro, /intensivo_lunes_registro\(10\)/);
-assert.match(registro, /solo puede incorporarse hasta el martes/);
+assert.match(registro, /intensivo_lunes_proximo_mes_registro\(\)/, 'El registro del intensivo solo debe ofrecer los lunes del próximo mes.');
+assert.match(registro, /Solo se muestran los lunes del próximo mes/);
+assert.match(registro, /in_array\(\$old\['fecha_inicio'\],\$lunes,true\)/, 'El servidor debe usar la misma lista que el formulario.');
+assert.match(registro, /registro_fecha_regular_valida\(\$old\['fecha_inicio'\],\$fechaMinRegular\)/, 'La fecha regular elegida debe validarse en el servidor.');
+assert.ok(registro.includes('name="fecha_inicio" min="<?=e($fechaMinRegular)?>" value="<?=e($old[\'fecha_inicio\'])?>" required'), 'La fecha regular debe pedirse explícitamente.');
 
 assert.match(altaUi, /curso_intensivo_id/);
 assert.match(altaUi, /horario_intensivo_id/);

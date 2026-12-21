@@ -166,6 +166,7 @@ function hache_sharky_notify_enrollment_confirmed(PDO $pdo,array $student,array 
         $courseStart=trim((string)($detail['curso_inicio']??''));
         $startRaw=$courseStart!==''?$courseStart:(string)$row['fecha_inicio'];
         $startDate=hache_sharky_enrollment_date_text($startRaw);
+        if($startDate!==''&&$courseStart===''&&!empty($detail['fecha_inicio_preferida']))$startDate.=' (fecha preferida, por confirmar)';
         if($studentId===''||$name===''||$phone===''||$schedule===''||$site===''||$startDate===''){
             return ['ok'=>false,'reason'=>'ENROLLMENT_CONTEXT_INCOMPLETE','queued'=>false];
         }

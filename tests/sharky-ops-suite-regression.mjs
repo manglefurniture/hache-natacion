@@ -70,12 +70,12 @@ assert.match(validation, /go\.hnatacion\.com/);
 assert.match(validation, /maps\.app\.goo\.gl/);
 assert.match(validation, /\^\\d\{18\}\$/);
 
-assert.match(publicRegistration, /intensivo_lunes_registro\(10\)/);
+assert.match(publicRegistration, /intensivo_lunes_proximo_mes_registro\(\)/);
 assert.match(publicRegistration, /hache_sharky_business_values\(\$pdo\)/);
 assert.match(publicRegistration, /\$intensivoPrecioGeneral=.*sharky_precio_intensivo/);
 assert.match(publicRegistration, /\$intensivoPrecio=\$intensivoPrecioGeneral/);
 assert.doesNotMatch(publicRegistration, /\$intensivoPrecio\s*=\s*1200\.0/);
-assert.match(publicRegistration, /solo puede incorporarse hasta el martes/);
+assert.match(publicRegistration, /Solo se muestran los lunes del próximo mes/);
 
 assert.match(transfer, /hache_sharky_business_values/);
 assert.match(transfer, /sharky_pago_institucion/);

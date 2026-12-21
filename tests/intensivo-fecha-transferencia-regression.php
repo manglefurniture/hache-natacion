@@ -21,6 +21,12 @@ function expectTransferException(callable $fn,string $needle,string $message): v
 }
 
 $tz=new DateTimeZone('America/Cancun');
+$diciembre=new DateTimeImmutable('2026-12-20 19:45:00',$tz);
+check(intensivo_lunes_proximo_mes_registro($diciembre)===['2027-01-04','2027-01-11','2027-01-18','2027-01-25'],'Diciembre debe ofrecer únicamente los lunes de enero, incluso al cambiar de año.');
+$enero=new DateTimeImmutable('2027-01-31 23:59:00',$tz);
+check(intensivo_lunes_proximo_mes_registro($enero)===['2027-02-01','2027-02-08','2027-02-15','2027-02-22'],'Si el mes empieza en lunes, debe incluir el día uno.');
+$febrero=new DateTimeImmutable('2027-02-01 00:00:00',$tz);
+check(intensivo_lunes_proximo_mes_registro($febrero)===['2027-03-01','2027-03-08','2027-03-15','2027-03-22','2027-03-29'],'El cambio de mes debe actualizar las opciones e incluir el quinto lunes.');
 $viernes=new DateTimeImmutable('2026-08-28 12:00:00',$tz);
 $opciones=intensivo_lunes_registro(4,$viernes);
 check($opciones===['2026-08-31','2026-09-07','2026-09-14','2026-09-21'],'Después del martes el curso de la semana actual ya no debe ofrecerse; el próximo lunes debe ser la primera opción.');

@@ -42,6 +42,20 @@ function intensivo_lunes_registro(int $cantidad = 10, ?DateTimeImmutable $refere
     return $fechas;
 }
 
+function intensivo_lunes_proximo_mes_registro(?DateTimeImmutable $referencia = null): array
+{
+    $inicio = intensivo_hoy_operativo($referencia)->modify('first day of next month');
+    $fin = $inicio->modify('first day of next month');
+    $diasHastaLunes = (8 - (int)$inicio->format('N')) % 7;
+    $lunes = $inicio->modify('+'.$diasHastaLunes.' days');
+    $fechas = [];
+    while ($lunes < $fin) {
+        $fechas[] = $lunes->format('Y-m-d');
+        $lunes = $lunes->modify('+7 days');
+    }
+    return $fechas;
+}
+
 function intensivo_fecha_valida(string $fecha): DateTimeImmutable
 {
     $date = DateTimeImmutable::createFromFormat('!Y-m-d', $fecha, new DateTimeZone('America/Cancun'));
