@@ -83,7 +83,7 @@ declare(strict_types=1);
             "name": "¿Necesito experiencia previa?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Las clases regulares funcionan mejor cuando ya tienes una base. Si comienzas desde cero, el curso intensivo puede ser un mejor punto de partida."
+              "text": "Para el inicio del 4 de enero de 2027 en Monteverde, puedes inscribirte a clases regulares aunque empieces desde cero. Elige tu horario y plan; te confirmaremos la disponibilidad por WhatsApp. Para otros ingresos, si no tienes experiencia, el curso intensivo puede ser un buen punto de partida."
             }
           },
           {
@@ -208,7 +208,7 @@ declare(strict_types=1);
     <div class="eyebrow">Preguntas frecuentes</div>
     <h2 class="section-title">Antes de elegir tu plan.</h2>
     <div class="faq-grid">
-      <article class="faq"><h3>¿Necesito experiencia previa?</h3><p>Las clases regulares funcionan mejor cuando ya tienes una base. Si comienzas desde cero, el intensivo puede ser un mejor punto de partida.</p></article>
+      <article class="faq"><h3>¿Necesito experiencia previa?</h3><p>Para el inicio del 4 de enero de 2027 en Monteverde, puedes inscribirte a clases regulares aunque empieces desde cero. Elige tu horario y plan; te confirmaremos la disponibilidad por WhatsApp. Para otros ingresos, si no tienes experiencia, el curso intensivo puede ser un buen punto de partida.</p></article>
       <article class="faq"><h3>¿Puedo elegir entre 3 y 5 días?</h3><p>Sí. La frecuencia depende del plan que elijas y de los horarios disponibles en tu sede.</p></article>
       <article class="faq"><h3>¿Desde qué edad puedo entrar?</h3><p>Las clases están dirigidas a adultos y adolescentes desde 12 años.</p></article>
       <article class="faq"><h3>¿Cómo confirmo un horario?</h3><p>Puedes iniciar el registro en línea o escribirnos por WhatsApp para revisar disponibilidad.</p></article>
